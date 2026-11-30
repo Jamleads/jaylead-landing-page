@@ -117,6 +117,7 @@ export default function RootLayout({
   }
 
   /* Prevent FOUC on animated elements */
+  /* Prevent FOUC on animated elements */
   .gsap-hidden {
     visibility: hidden;
   }
