@@ -123,7 +123,7 @@ export function LeadForm({
   return (
     <form
       action={action}
-      className={inDialog ? 'flex min-h-0 flex-1 flex-col' : 'grid gap-5'}
+      className={inDialog ? 'flex min-h-0 flex-auto flex-col' : 'grid gap-5'}
     >
       <input type="hidden" name="form" value={kind} />
       {/* Honeypot: hidden from people and assistive tech. */}
@@ -141,7 +141,7 @@ export function LeadForm({
       <div
         className={
           inDialog
-            ? 'grid min-h-0 flex-1 gap-5 overflow-y-auto overscroll-contain px-6 py-6 sm:px-9'
+            ? 'grid min-h-0 flex-auto gap-5 overflow-y-auto overscroll-contain px-6 py-6 sm:px-9'
             : 'contents'
         }
       >

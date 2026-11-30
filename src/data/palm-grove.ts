@@ -369,13 +369,12 @@ export const brochure = {
     action: { kind: 'section', target: 'pricing' },
   } satisfies Cta,
   /*
-   * Not supplied yet (HANDOVER.md). Set the YouTube video ID (captions on)
-   * and the PDF path under /public. Until then the main site's 14-second
-   * aerial plays in the video slot, and the thank-you page offers the
-   * brochure on WhatsApp instead of a download.
+   * "Palm Grove Estate Brochure Explained" (youtu.be/cXifEO4Vr5g). Set to
+   * null to fall back to the aerial below. The PDF lives under /public; set
+   * pdfUrl to null to fall back to WhatsApp delivery.
    */
-  youTubeId: null as string | null,
-  pdfUrl: null as string | null,
+  youTubeId: 'cXifEO4Vr5g' as string | null,
+  pdfUrl: '/brochure/palm-grove-estate-brochure.pdf' as string | null,
   fallbackVideo: {
     src: '/video/aerial.mp4',
     poster: '/images/aerial-site.webp',

@@ -79,6 +79,7 @@ export function BrochureVideo({
             src={`https://www.youtube-nocookie.com/embed/${youTubeId}?autoplay=1&cc_load_policy=1&rel=0&playsinline=1&enablejsapi=1`}
             title={title}
             allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             onLoad={() =>
               frame.current?.contentWindow?.postMessage(
@@ -95,7 +96,7 @@ export function BrochureVideo({
             className="group absolute inset-0 size-full"
           >
             <img
-              src={`https://i.ytimg.com/vi/${youTubeId}/hqdefault.jpg`}
+              src={`https://i.ytimg.com/vi/${youTubeId}/maxresdefault.jpg`}
               alt=""
               loading="lazy"
               className="absolute inset-0 size-full object-cover"

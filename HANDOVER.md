@@ -6,9 +6,8 @@ Nothing has been invented to fill them; every section renders complete without t
 
 ## Before launch (blocking)
 
-1. **Lead destination.** Set either the HubSpot variables or the Resend variables (README).
-   With neither, leads are only written to the server log. Until HubSpot exists, Resend is
-   what stops leads being lost.
+1. **Lead destination.** Set the three HubSpot variables (below) in Vercel. Resend is the
+   fallback if HubSpot fails; with neither, leads are only written to the server log.
 2. **DNS.** CNAME `palmgrove` to the Vercel project, and add the domain in Vercel.
 3. **Ad pixels.** `NEXT_PUBLIC_META_PIXEL_ID` and `NEXT_PUBLIC_GA_ID`. Events: `Lead` /
    `generate_lead` (Form 1) and `BrochureDownload` / `brochure_download` (Form 2) fire on
@@ -17,29 +16,40 @@ Nothing has been invented to fill them; every section renders complete without t
    (Meta) so every lead traces to its ad. They are stored first-touch and sent as hidden
    fields.
 
-## HubSpot setup (when the account exists)
+## HubSpot (set up 30 Nov 2026)
 
-- Create two forms, "Palm Grove pricing" and "Palm Grove brochure"; put their GUIDs in
-  `HUBSPOT_FORM_PRICING` / `HUBSPOT_FORM_BROCHURE`, plus `HUBSPOT_PORTAL_ID`.
-- Create these contact properties and add them to both forms (HubSpot rejects fields that are
-  not on the form): `palm_grove_lead_tag`, `palm_grove_interest`, `location_text`, `ad_id`,
-  `page_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`.
-- Brief §2 "send an automatic WhatsApp or email message straight away" and §5 "Sales team is
-  notified immediately": build these as HubSpot workflows triggered by the two forms.
-- If HubSpot fails, the lead still goes to the Resend email, so keep Resend configured.
+Account "Jaylead AgriEstate Limited", portal `149709893`, EU data centre (`app-eu1`). The
+site posts through the Forms Submission API v3 (`src/lib/leads/hubspot.ts`); no token needed.
+
+```
+HUBSPOT_PORTAL_ID=149709893
+HUBSPOT_FORM_PRICING=a91e87e7-e25c-4360-bca6-29210ef66716   # "Palm Grove pricing (website)"
+HUBSPOT_FORM_BROCHURE=fca17cc8-2087-4f38-b2fa-e00c05a6d781  # "Palm Grove brochure (website)"
+```
+
+- Both forms are built in the current (non-legacy) form editor and notify the same user the
+  earlier hand-built forms did. Every field the site sends is on them, the tracking fields
+  as hidden fields; HubSpot rejects fields that are not on the form, so add a field to the
+  form before the site sends it.
+- Contact property group "Palm Grove Estate": `palm_grove_lead_tag` (Brochure Download,
+  1 Acre, 1 Hectare, Not sure yet, Site inspection), `palm_grove_interest`, `location_text`,
+  `ad_id`, `page_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`.
+- Leads sort themselves into six active segments (Contacts > Segments): "Palm Grove: all
+  website leads", "Brochure downloads", "1 Acre", "1 Hectare", "Not sure yet",
+  "Site inspection".
+- Still to build in HubSpot: the instant WhatsApp/email reply (brief §2) as a workflow
+  triggered by the two forms.
 
 ## Content still to supply (the page renders without it)
 
-| Item                                       | Brief       | Where it goes                                                  | Until then                                                     |
-| ------------------------------------------ | ----------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| 30-year projection table + key assumptions | §9          | `earnings.projection` in `src/data/palm-grove.ts`, as supplied | 70/30 split, illustrative line and "Get My Full Projection"    |
-| Brochure PDF                               | §2, §7, §15 | `public/` + `brochure.pdfUrl`                                  | Thank-you page offers the brochure on WhatsApp                 |
-| Brochure video (YouTube, captions on)      | §7          | `brochure.youTubeId`                                           | Main site's 14 s silent aerial; end overlay still opens Form 1 |
-| Photo of the planted first batch (hero)    | §1          | `hero.photo`                                                   | Main site's own aerial, captioned "Jaylead farmland"           |
-| 3 to 4 seedling photos                     | §5          | front of `seedlings.media`                                     | Two Instagram reels (tap to play) + a dated perimeter photo    |
-| MD's 2 to 3 line message                   | §11         | `proof.founder.quote`                                          | His own words from the main site's "Our story"                 |
-| Real buyer testimonials                    | §11         | `proof.testimonials`                                           | Block omitted entirely                                         |
-| Facebook page URL                          | §14         | `business.socials`                                             | "Facebook" shown as text, not a link                           |
+| Item                                       | Brief | Where it goes                                                  | Until then                                                  |
+| ------------------------------------------ | ----- | -------------------------------------------------------------- | ----------------------------------------------------------- |
+| 30-year projection table + key assumptions | §9    | `earnings.projection` in `src/data/palm-grove.ts`, as supplied | 70/30 split, illustrative line and "Get My Full Projection" |
+| Photo of the planted first batch (hero)    | §1    | `hero.photo`                                                   | Main site's own aerial, captioned "Jaylead farmland"        |
+| 3 to 4 seedling photos                     | §5    | front of `seedlings.media`                                     | Two Instagram reels (tap to play) + a dated perimeter photo |
+| MD's 2 to 3 line message                   | §11   | `proof.founder.quote`                                          | His own words from the main site's "Our story"              |
+| Real buyer testimonials                    | §11   | `proof.testimonials`                                           | Block omitted entirely                                      |
+| Facebook page URL                          | §14   | `business.socials`                                             | "Facebook" shown as text, not a link                        |
 
 ## Conflicts with the main site (brief followed; please confirm)
 
